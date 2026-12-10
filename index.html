@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌟 はっけん！ アルゴ・アトリエ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- ==================== 画面1：ステージ（レベル）選択画面 ==================== -->
+    <section id="view-select" class="app-view view-select" aria-label="ステージえらび画面">
+      <header class="select-header">
+        <div class="select-title-block">
+          <h1 class="app-title select-app-title">📖 はっけん！ アルゴ・アトリエ</h1>
+        </div>
+
+        <div id="select-overall-stats" class="select-overall-stats" aria-label="ぜんたいのきろく">
+          <!-- JSで動的描画 -->
+        </div>
+
+        <div class="select-header-actions">
+          <button id="btn-reset-progress" class="btn-header btn-reset-progress" type="button">
+            🔄 さいしょから
+          </button>
+        </div>
+      </header>
+
+      <div id="storybook-stage" class="storybook-stage">
+        <button id="btn-book-prev" class="btn-book-turn btn-book-prev" type="button" aria-label="まえの ページへ">
+          <span class="turn-arrow">⬅️</span>
+          <span class="turn-text">まえへ</span>
+        </button>
+
+        <div id="storybook-cover" class="storybook-cover">
+          <div id="storybook-spread" class="storybook-spread">
+            <!-- JSで現在の1レベルを見開き（左：おはなしページ / 右：きろく＆スタートページ）として描画 -->
+          </div>
+          <div id="book-unlock-fx" class="book-unlock-fx hidden" aria-hidden="true"></div>
+        </div>
+
+        <button id="btn-book-next" class="btn-book-turn btn-book-next" type="button" aria-label="つぎの ページへ">
+          <span class="turn-arrow">➡️</span>
+          <span class="turn-text">つぎへ</span>
+          <span id="book-next-badge" class="book-next-badge hidden">🆕 ひらいた！</span>
+        </button>
+      </div>
+
+      <nav id="storybook-bookmarks" class="storybook-bookmarks" aria-label="えほんの ページを えらぶ">
+        <!-- JSでしおりタブを動的生成 -->
+      </nav>
+    </section>
+
+    <!-- ==================== 画面2：幕間画面（導入・振り返り） ==================== -->
+    <section id="view-interlude" class="app-view view-interlude hidden" aria-label="おはなし・ふりかえり画面">
+      <header class="interlude-header">
+        <button id="btn-interlude-back" class="btn-back-nav" type="button">
+          📖 もどる
+        </button>
+        <div class="interlude-badges">
+          <span id="interlude-level-badge" class="interlude-level-badge">レベル 1</span>
+          <span id="interlude-tag" class="story-tag">📖 はじまりのおはなし</span>
+        </div>
+      </header>
+
+      <div class="interlude-stage-card">
+        <div id="interlude-slide-body" class="interlude-slide-body">
+          <!-- JSで会話・図解ガイド・取り組み結果まとめスライドを描画 -->
+        </div>
+
+        <div class="interlude-footer">
+          <button id="btn-interlude-prev" class="btn-story-nav" type="button">⬅️ まえへ</button>
+          <div id="interlude-dots" class="story-dots" aria-hidden="true"></div>
+          <button id="btn-interlude-next" class="btn-story-next" type="button">つぎへ ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 画面3：ゲーム画面 ==================== -->
+    <section id="view-game" class="app-view view-game hidden" aria-label="ゲーム画面">
+      <header class="app-header game-header">
+        <div class="header-left game-header-left">
+          <button id="btn-back-select" class="btn-back-select" type="button">
+            📖 もどる
+          </button>
+          <h2 id="game-level-title" class="game-level-title">レベル1：ひよこの ぼうけん</h2>
+        </div>
+
+        <nav id="problem-stepper" class="problem-stepper" aria-label="もんだいをえらぶ">
+          <!-- JSで連続問題ピルを動的生成 -->
+        </nav>
+
+        <div class="header-actions">
+          <button id="btn-story" class="btn-header btn-story" type="button">
+            📖 ルール
+          </button>
+          <button id="btn-hint" class="btn-header btn-hint" type="button">
+            💡 ヒント
+          </button>
+        </div>
+      </header>
+
+      <!-- メインコンテンツ（左：ステージ / 右：スタンプ帳・図鑑） -->
+      <main class="main-area">
+        <!-- ステージ側 -->
+        <section id="stage-container" class="stage-container">
+          <!-- キャラクター紹介バー（通常は問題ごとの主役キャラ固定、許可時のみ切替表示） -->
+          <div id="character-bar" class="character-bar">
+            <div id="character-selector" class="character-selector hidden" role="group" aria-label="うごかす キャラクターを えらぶ">
+              <button class="char-select-btn active" data-char="piyo" type="button">🐣 ピヨ</button>
+              <button class="char-select-btn" data-char="robo" type="button">🤖 ロボ</button>
+              <button class="char-select-btn" data-char="kani" type="button">🦀 チョキ</button>
+              <button class="char-select-btn" data-char="ninja" type="button">🦊 コン</button>
+              <button class="char-select-btn" data-char="warp" type="button">🧙 ルナ</button>
+              <button class="char-select-btn" data-char="astro" type="button">🚀 ソラ</button>
+            </div>
+            <div id="char-hero-row" class="char-hero-row tip-anchor tip-below tip-align-left">
+              <span id="char-hero-badge" class="char-hero-badge">🐣 ピヨ</span>
+              <span id="char-ability-short" class="char-ability-short">⬆️⬇️⬅️➡️ まっすぐ</span>
+              <div id="char-ability-desc" class="hover-tip char-ability-tip">
+                ⬆️⬇️⬅️➡️ の 4ほうこうへ まっすぐ すすむよ！
+              </div>
+            </div>
+          </div>
+
+          <!-- 吹き出しメッセージバー -->
+          <div id="narrator-bar" class="narrator-bar" role="status" aria-live="polite">
+            <span class="narrator-face" id="narrator-face">🐣</span>
+            <p class="narrator-text" id="narrator-text">
+              🚩ゴールへ いこう！
+            </p>
+            <button id="btn-next-action" class="btn-next-action hidden" type="button">
+              ➡️ つぎへ
+            </button>
+          </div>
+
+          <!-- グリッド盤面ラッパー -->
+          <div class="board-frame">
+            <div id="board-top-controls" class="board-top-controls">
+              <span id="board-size-label" class="board-size-label">📐 5×5</span>
+              <div id="heading-status-badge" class="heading-status-badge tip-anchor tip-below hidden">
+                🧭 <span id="heading-status-text">⬆️ 0°</span>
+                <span id="heading-status-tip" class="hover-tip"></span>
+              </div>
+              <div id="key-status-badge" class="key-status-badge hidden">
+                🔑 <span id="key-status-text">0 / 1</span>
+              </div>
+              <div class="tile-scale-controls" aria-label="1マスの おおきさ ひりつ">
+                <span class="scale-label">🔍</span>
+                <button id="btn-scale-down" class="scale-btn" type="button" title="マスを ちいさく">ー</button>
+                <button id="btn-scale-reset" class="scale-btn scale-val-btn" type="button" title="100%に もどす">100%</button>
+                <button id="btn-scale-up" class="scale-btn" type="button" title="マスを おおきく">＋</button>
+              </div>
+            </div>
+            <div id="coord-board-shell" class="coord-board-shell">
+              <div id="coord-y-axis" class="coord-y-axis hidden" aria-hidden="true"></div>
+              <div id="grid-wrapper" class="grid-wrapper">
+                <div id="grid-board" class="grid-board" aria-label="ぼうけんマップ"></div>
+                <div id="trail-layer" class="trail-layer" aria-hidden="true"></div>
+                <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+                <div id="character-sprite" class="character-sprite" aria-label="キャラクター"></div>
+              </div>
+              <div id="coord-corner-label" class="coord-corner-label hidden" aria-hidden="true">Y↑<br>X→</div>
+              <div id="coord-x-axis" class="coord-x-axis hidden" aria-hidden="true"></div>
+            </div>
+            <!-- 発見トースト -->
+            <div id="discovery-toast" class="discovery-toast hidden" role="alert"></div>
+            <!-- 紙吹雪コンテナ -->
+            <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <!-- サイドパネル：スタンプ帳・ひみつ図鑑 -->
+        <aside class="side-panel">
+          <div id="stamp-book" class="card stamp-book">
+            <div class="card-header">
+              <h2>🏆 スタンプ</h2>
+              <span class="stage-badge tip-anchor tip-below tip-align-right" id="stage-goal-info">
+                <span id="stage-goal-text">⚡ 4コ</span>
+                <span class="hover-tip" id="stage-goal-tip">4コ いないで ⚡すっきり！</span>
+              </span>
+            </div>
+            <div class="stamp-grid">
+              <div class="stamp-slot tip-anchor tip-align-left" id="stamp-goal" data-stamp="goal">
+                <div class="stamp-circle">🚩</div>
+                <div class="stamp-name">ゴール</div>
+                <div class="stamp-desc hover-tip">🚩へ いこう</div>
+              </div>
+              <div class="stamp-slot tip-anchor tip-align-right" id="stamp-clean" data-stamp="clean">
+                <div class="stamp-circle">⚡</div>
+                <div class="stamp-name">すっきり</div>
+                <div class="stamp-desc hover-tip">ぶつからず ぴったり＆みじかく ゴール</div>
+              </div>
+              <div class="stamp-slot tip-anchor tip-align-left" id="stamp-discovery" data-stamp="discovery">
+                <div class="stamp-circle">🔍</div>
+                <div class="stamp-name">はっけん</div>
+                <div class="stamp-desc hover-tip">ひみつを みつけよう</div>
+              </div>
+              <div class="stamp-slot tip-anchor tip-align-right" id="stamp-arrange" data-stamp="arrange">
+                <div class="stamp-circle">🌈</div>
+                <div class="stamp-name">アレンジ</div>
+                <div class="stamp-desc hover-tip">アクションを つかおう</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="discovery-list-card" class="card discovery-card">
+            <div class="card-header">
+              <h2>🔍 ひみつ</h2>
+              <span class="discovery-count" id="discovery-count">0 / 0</span>
+            </div>
+            <ul id="discovery-list" class="discovery-list">
+              <!-- JSで動的生成 -->
+            </ul>
+          </div>
+        </aside>
+      </main>
+
+      <!-- 下部：横につなげるアイコン型ブロックプログラミング領域 -->
+      <footer id="workspace-panel" class="workspace-panel">
+        <div id="rail-total-limit-badge" class="rail-total-limit-badge hidden">
+          ⚡ あと <span id="rail-total-remaining">4</span> / <span id="rail-total-max">4</span>
+        </div>
+
+        <!-- プログラムレール行 -->
+        <div class="rail-row">
+          <div class="rail-scroll-area" id="rail-scroll-area">
+            <div id="program-rail" class="program-rail" aria-label="ならべたブロック">
+              <div class="block block-start" title="スタート">
+                <span class="block-icon">🚩</span>
+                <span class="block-label">スタート</span>
+              </div>
+              <!-- 追加されたブロックがここへ横につながる -->
+              <div id="rail-drop-hint" class="rail-drop-hint">
+                したの ブロックを おそう！
+              </div>
+            </div>
+          </div>
+
+          <div class="run-controls">
+            <button id="btn-run" class="btn-control btn-run" type="button">
+              ▶️ うごかす
+            </button>
+            <button id="btn-reset" class="btn-control btn-reset" type="button">
+              🔄 もどす
+            </button>
+            <button id="btn-clear" class="btn-control btn-clear" type="button">
+              🗑️ けす
+            </button>
+          </div>
+        </div>
+
+        <!-- ブロックパレット行 -->
+        <div id="block-palette" class="block-palette" aria-label="つかうブロック">
+          <div id="palette-move-group" class="palette-group">
+            <span class="palette-label" id="palette-move-label">うごき</span>
+            <button class="palette-block block-move" data-type="up" type="button" draggable="true">
+              <span class="block-icon"><svg class="block-svg-icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 6 L29 17.5 L22.5 17.5 L22.5 30 L13.5 30 L13.5 17.5 L7 17.5 Z" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
+              <span class="block-label">うえ</span>
+              <span class="palette-stock-badge">∞</span>
+            </button>
+            <button class="palette-block block-move" data-type="down" type="button" draggable="true">
+              <span class="block-icon"><svg class="block-svg-icon" viewBox="0 0 36 36" aria-hidden="true"><path transform="rotate(180 18 18)" d="M18 6 L29 17.5 L22.5 17.5 L22.5 30 L13.5 30 L13.5 17.5 L7 17.5 Z" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
+              <span class="block-label">した</span>
+              <span class="palette-stock-badge">∞</span>
+            </button>
+            <button class="palette-block block-move" data-type="left" type="button" draggable="true">
+              <span class="block-icon"><svg class="block-svg-icon" viewBox="0 0 36 36" aria-hidden="true"><path transform="rotate(-90 18 18)" d="M18 6 L29 17.5 L22.5 17.5 L22.5 30 L13.5 30 L13.5 17.5 L7 17.5 Z" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
+              <span class="block-label">ひだり</span>
+              <span class="palette-stock-badge">∞</span>
+            </button>
+            <button class="palette-block block-move" data-type="right" type="button" draggable="true">
+              <span class="block-icon"><svg class="block-svg-icon" viewBox="0 0 36 36" aria-hidden="true"><path transform="rotate(90 18 18)" d="M18 6 L29 17.5 L22.5 17.5 L22.5 30 L13.5 30 L13.5 17.5 L7 17.5 Z" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
+              <span class="block-label">みぎ</span>
+              <span class="palette-stock-badge">∞</span>
+            </button>
+            <button class="palette-block block-move hidden" data-type="forward" type="button" draggable="true">
+              <span class="block-icon">👣</span>
+              <span class="block-label">まえへ すすむ</span>
+              <span class="palette-stock-badge">∞</span>
+            </button>
+            <button class="palette-block block-move hidden" data-type="backward" type="button" draggable="true">
+              <span class="block-icon">🔙</span>
+              <span class="block-label">うしろへ さがる</span>
+              <span class="palette-stock-badge">∞</span>
+            </button>
+            <button class="palette-block block-turn hidden" data-type="turnLeft" type="button" draggable="true">
+              <span class="block-icon"><svg class="block-svg-icon" viewBox="0 0 36 36" aria-hidden="true"><g transform="translate(36 0) scale(-1 1)"><path d="M13.55 26.93 A9.5 9.5 0 1 1 26.3 18" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/><path d="M26.3 25 L21.4 17.2 L31.2 17.2 Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></g></svg></span>
+              <span class="block-label">ひだりへ 45°</span>
+              <span class="palette-stock-badge">∞</span>
+            </button>
+            <button class="palette-block block-turn hidden" data-type="turnRight" type="button" draggable="true">
+              <span class="block-icon"><svg class="block-svg-icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M13.55 26.93 A9.5 9.5 0 1 1 26.3 18" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/><path d="M26.3 25 L21.4 17.2 L31.2 17.2 Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+              <span class="block-label">みぎへ 45°</span>
+              <span class="palette-stock-badge">∞</span>
+            </button>
+            <button class="palette-block block-warp-rel hidden" data-type="warpRel" type="button" draggable="true">
+              <span class="block-icon">🪄</span>
+              <span class="block-label">さゆう・じょうげ ワープ</span>
+              <span class="palette-stock-badge">∞</span>
+            </button>
+            <button class="palette-block block-warp-abs hidden" data-type="warpAbs" type="button" draggable="true">
+              <span class="block-icon">📍</span>
+              <span class="block-label">ざひょう(X,Y)へ</span>
+              <span class="palette-stock-badge">∞</span>
+            </button>
+          </div>
+
+          <div class="palette-divider"></div>
+
+          <div class="palette-group">
+            <span class="palette-label">おたのしみ</span>
+            <button class="palette-block block-action block-jump" data-type="jump" type="button" draggable="true">
+              <span class="block-icon">🦘</span>
+              <span class="block-label">ジャンプ</span>
+              <span class="palette-stock-badge">∞</span>
+            </button>
+            <button class="palette-block block-action block-spin" data-type="spin" type="button" draggable="true">
+              <span class="block-icon">🌀</span>
+              <span class="block-label">くるっ</span>
+              <span class="palette-stock-badge">∞</span>
+            </button>
+            <button class="palette-block block-action block-sound" data-type="sound" type="button" draggable="true">
+              <span class="block-icon">🎵</span>
+              <span class="block-label">おと</span>
+              <span class="palette-stock-badge">∞</span>
+            </button>
+            <button class="palette-block block-action block-paint" data-type="paint" type="button" draggable="true">
+              <span class="block-icon">🎨</span>
+              <span class="block-label">おはな</span>
+              <span class="palette-stock-badge">∞</span>
+            </button>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- グローバル通知トースト -->
+    <div id="global-toast" class="global-toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

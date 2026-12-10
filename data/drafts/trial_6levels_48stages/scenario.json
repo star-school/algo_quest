@@ -1,0 +1,398 @@
+{
+  "version": 2,
+  "progressionMode": "step-up",
+  "levels": [
+    {
+      "id": "level1",
+      "levelNum": 1,
+      "title": "ひよこの ぼうけん",
+      "subtitle": "いまいる ばしょから ⬆️⬇️⬅️➡️ で まっすぐ すすもう！",
+      "heroChar": "piyo",
+      "accentColor": "#ffbe0b",
+      "stageIds": [
+        "lv1_q1",
+        "lv1_q2",
+        "lv1_q3",
+        "lv1_q4",
+        "lv1_q5",
+        "lv1_q6",
+        "lv1_q7",
+        "lv1_q8"
+      ],
+      "introScene": {
+        "tag": "📖 レベル1 はじまりのおはなし",
+        "slides": [
+          {
+            "type": "dialogue",
+            "speaker": "piyo",
+            "speakerName": "ひよこの ピヨ",
+            "title": "まずは じぶんの ばしょと むきを たしかめよう！",
+            "text": "ピヨピヨ！ ぼくは ひよこの ピヨだよ！\nレベル1 では ぜんぶで 8つの もんだいに チャレンジするよ。\n⬆️⬇️⬅️➡️ の どれを えらべば 🚩ゴールに いけるかな？"
+          },
+          {
+            "type": "guide",
+            "title": "あそびかた：まっすぐの むきを えらぼう！",
+            "diagramType": "cardinal_intro",
+            "featuredBlocks": [
+              "up",
+              "right",
+              "jump"
+            ],
+            "points": [
+              "⬆️⬇️⬅️➡️ の ブロックを おして よこに ならべよう！",
+              "「×1」を クリックすると 2ほ・3ほ と まとめて すすめるよ！",
+              "もんだい2 では うえに すすめないとき どうするか かんがえてみてね！"
+            ]
+          }
+        ]
+      },
+      "reviewScene": {
+        "tag": "🎊 レベル1 ふりかえりのおはなし",
+        "showSummarySlide": true,
+        "slides": [
+          {
+            "type": "dialogue",
+            "speaker": "piyo",
+            "speakerName": "ひよこの ピヨ",
+            "title": "レベル1 の 8もん クリア おめでとう！",
+            "text": "1工程の まっすぐ から 3工程の くねくねみち まで ばっちりだったね！"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "robo",
+            "speakerName": "ロボットの ロボ",
+            "title": "つぎは 90° ちょっかく かいてんの ステージだよ！",
+            "text": "ピピッ！ こんにちは、ロボットの ロボです。\nレベル2 では ぼくが むいている ほうへ 「まえ・うしろ」、そして 90°の まがりかたを れんしゅうしますよ！"
+          }
+        ]
+      }
+    },
+    {
+      "id": "level2",
+      "levelNum": 2,
+      "title": "ロボと ちょっかくの たび",
+      "subtitle": "どっちに むけばいい？ 90°かいてん と まえ・うしろ！",
+      "heroChar": "robo",
+      "accentColor": "#4bcffa",
+      "stageIds": [
+        "lv2_q1",
+        "lv2_q2",
+        "lv2_q3",
+        "lv2_q4",
+        "lv2_q5",
+        "lv2_q6",
+        "lv2_q7",
+        "lv2_q8"
+      ],
+      "introScene": {
+        "tag": "📖 レベル2 はじまりのおはなし",
+        "slides": [
+          {
+            "type": "dialogue",
+            "speaker": "robo",
+            "speakerName": "ロボットの ロボ",
+            "title": "90°（ちょっかく）で むきを かえよう！",
+            "text": "ぼくは タイヤが ついているから、すすむまえに 「どっちに むくか」を きめるのが たいせつです！\n8つの もんだいで 90°かいてん を マスターしよう！"
+          },
+          {
+            "type": "guide",
+            "title": "ロボットの ロボの うごきかた（90°ちょっかく）",
+            "diagramType": "robo_turn90",
+            "featuredBlocks": [
+              "forward",
+              "backward",
+              "turnLeft",
+              "turnRight"
+            ],
+            "points": [
+              "オレンジの やじるしが むいている ほうへ 「👣 まえへ」「🔙 うしろへ」で すすむよ！",
+              "「↩️」「↪️」で ひだり・みぎへ 90°（ちょっかく）むきを かえよう！",
+              "もんだい2 では はじめに むきを かえてから すすむよ！"
+            ]
+          }
+        ]
+      },
+      "reviewScene": {
+        "tag": "🎊 レベル2 ふりかえりのおはなし",
+        "showSummarySlide": true,
+        "slides": [
+          {
+            "type": "dialogue",
+            "speaker": "robo",
+            "speakerName": "ロボットの ロボ",
+            "title": "レベル2 ピピッと 8もん せいこう！",
+            "text": "90°かいてん と まえ・うしろ を つかいこなして クランクも バッチリだったね！"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kani",
+            "speakerName": "カニの チョキ",
+            "title": "つぎは ナナメ45° に ちょうせんだよ！",
+            "text": "チョキチョキ！ カニの チョキだよ！\nレベル3 では 45°ずつ むきを かえて、ナナメに すいすい すすむ たびを しよう！"
+          }
+        ]
+      }
+    },
+    {
+      "id": "level3",
+      "levelNum": 3,
+      "title": "カニの ナナメぼうけん",
+      "subtitle": "45°むきを かえて ナナメで すすめ！（ちょっかく でも いけるよ）",
+      "heroChar": "kani",
+      "accentColor": "#ff6348",
+      "stageIds": [
+        "lv3_q1",
+        "lv3_q2",
+        "lv3_q3",
+        "lv3_q4",
+        "lv3_q5",
+        "lv3_q6",
+        "lv3_q7",
+        "lv3_q8"
+      ],
+      "introScene": {
+        "tag": "📖 レベル3 はじまりのおはなし",
+        "slides": [
+          {
+            "type": "dialogue",
+            "speaker": "kani",
+            "speakerName": "カニの チョキ",
+            "title": "45°かいてんで ナナメに すすもう！",
+            "text": "チョキチョキ！ ぼくは ⬅️ と ➡️ の よこあるき だけだけど、45° むきを かえると ナナメに まっすぐ いけるんだ！\nちょっかく（90°）でも いけるけど、ナナメなら もっと すっきり ゴールできるよ！"
+          },
+          {
+            "type": "guide",
+            "title": "カニの チョキの うごきかた（45°ナナメ）",
+            "diagramType": "crab_sidewalk",
+            "featuredBlocks": [
+              "turnLeft",
+              "turnRight",
+              "left",
+              "right"
+            ],
+            "points": [
+              "あかい やじるしの さゆう へ 「⬅️」「➡️」で よこあるき するよ！",
+              "「↩️」「↪️」を 1かい で 45°！ ナナメの みちを すすんでみよう！",
+              "もんだい2 では 45° むきを かえて 1かい で ゴールしてみよう！"
+            ]
+          }
+        ]
+      },
+      "reviewScene": {
+        "tag": "🎊 レベル3 ふりかえりのおはなし",
+        "showSummarySlide": true,
+        "slides": [
+          {
+            "type": "dialogue",
+            "speaker": "kani",
+            "speakerName": "カニの チョキ",
+            "title": "レベル3 ナナメぼうけん コンプリート！",
+            "text": "ナナメを つかうと すくない ブロックで ゴールできる すごさが わかったね！"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "ninja",
+            "speakerName": "ニンジャの コン",
+            "title": "つぎは おさらい ＆ ブロックせいげん チャレンジだ！",
+            "text": "ニンニン！ ニンジャの コンだぞ！\nレベル4 は これまで ならった わざの そうおさらい と、ブロックのかず せいげん パズルだ！"
+          }
+        ]
+      }
+    },
+    {
+      "id": "level4",
+      "levelNum": 4,
+      "title": "ニンジャの おさらいチャレンジ",
+      "subtitle": "つかえる ブロックの せいげんの なかで こたえを みつけろ！",
+      "heroChar": "ninja",
+      "accentColor": "#8854d0",
+      "stageIds": [
+        "lv4_q1",
+        "lv4_q2",
+        "lv4_q3",
+        "lv4_q4",
+        "lv4_q5",
+        "lv4_q6",
+        "lv4_q7",
+        "lv4_q8"
+      ],
+      "introScene": {
+        "tag": "📖 レベル4 はじまりのおはなし",
+        "slides": [
+          {
+            "type": "dialogue",
+            "speaker": "ninja",
+            "speakerName": "ニンジャの コン",
+            "title": "せいげんの なかで さいぜんを えらべ！",
+            "text": "ぼくは 上下左右・まえうしろ・45°かいてん ぜんぶ つかえる！\nただし おける コ数 や つかえない ブロックが あるから、よく かんがえて とこう！"
+          },
+          {
+            "type": "guide",
+            "title": "ニンジャの コンの ルールと わざ",
+            "diagramType": "ninja_energy",
+            "featuredBlocks": [
+              "turnRight",
+              "forward",
+              "right"
+            ],
+            "points": [
+              "おける ブロックのかず（⚡ 4コ や 3コ）を まもって クリアしよう！",
+              "ふういん（🔒）された ブロックがあるときは、べつの キャラの わざを おもいだそう！",
+              "さいごの もんだいでは 🔑カギ も つかって そうおさらい するぞ！"
+            ]
+          }
+        ]
+      },
+      "reviewScene": {
+        "tag": "🎊 レベル4 ふりかえりのおはなし",
+        "showSummarySlide": true,
+        "slides": [
+          {
+            "type": "dialogue",
+            "speaker": "ninja",
+            "speakerName": "ニンジャの コン",
+            "title": "ニンニン！ 8もん すべて みごとだ！",
+            "text": "せいげんの なかでも ぴったりの わざを えらびだせたな！"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "warp",
+            "speakerName": "まほうつかいの ルナ",
+            "title": "つぎは まほうの そうたいワープ だよ！",
+            "text": "キラキラ！ まほうつかいの ルナだよ！\nレベル5 では いまいる ばしょから 「さゆう・じょうげ」に いくつ うごくか きめて ワープするよ！"
+          }
+        ]
+      }
+    },
+    {
+      "id": "level5",
+      "levelNum": 5,
+      "title": "ルナの ざひょうワープ",
+      "subtitle": "いまの ばしょから どれだけ？ さゆう・じょうげ ワープ！",
+      "heroChar": "warp",
+      "accentColor": "#e84393",
+      "stageIds": [
+        "lv5_q1",
+        "lv5_q2",
+        "lv5_q3",
+        "lv5_q4",
+        "lv5_q5",
+        "lv5_q6",
+        "lv5_q7",
+        "lv5_q8"
+      ],
+      "introScene": {
+        "tag": "📖 レベル5 はじまりのおはなし",
+        "slides": [
+          {
+            "type": "dialogue",
+            "speaker": "warp",
+            "speakerName": "まほうつかいの ルナ",
+            "title": "いまいる ところから いくつ とぶ？",
+            "text": "ぼくの ワープは いまの ばしょから「ひだり・みぎ」「うえ・した」に いくつ とぶか きめるよ！\nかわや いわも とびこえて、8つの しまの ぼうけんへ しゅっぱつ！"
+          },
+          {
+            "type": "guide",
+            "title": "ルナの ワープブロックの つかいかた",
+            "diagramType": "warp_relative",
+            "featuredBlocks": [
+              "warpRel",
+              "jump",
+              "paint"
+            ],
+            "points": [
+              "⬅️/➡️ と ⬆️/⬇️ の むきと かずを えらんで いっきに ワープしよう！",
+              "もんだい2 では ⬅️ と ⬇️ に むきを きりかえて ワープするよ！",
+              "🔑カギが あるときは カギの ばしょから つぎの マスまでの きょりを かぞえてね！"
+            ]
+          }
+        ]
+      },
+      "reviewScene": {
+        "tag": "🎊 レベル5 ふりかえりのおはなし",
+        "showSummarySlide": true,
+        "slides": [
+          {
+            "type": "dialogue",
+            "speaker": "warp",
+            "speakerName": "まほうつかいの ルナ",
+            "title": "レベル5 ワープ大せいこう！",
+            "text": "いまいる ばしょからの きょりと むき、8もん ぜんぶ ばっちり けいさんできたね！"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "astro",
+            "speakerName": "うちゅうの ソラ",
+            "title": "さいごは ぜったいざひょう (X, Y) の ステージだ！",
+            "text": "やあ、うちゅうの ソラだよ！\nレベル6 では ぼくが はじめに いる まんなか (0, 0) から ざひょう (X, Y) を よみとって とぶぞ！"
+          }
+        ]
+      }
+    },
+    {
+      "id": "level6",
+      "levelNum": 6,
+      "title": "ソラの ほしぞらざひょう",
+      "subtitle": "はじめは (0, 0)！ ざひょう (X, Y) を よみとって とぼう！",
+      "heroChar": "astro",
+      "accentColor": "#0984e3",
+      "stageIds": [
+        "lv6_q1",
+        "lv6_q2",
+        "lv6_q3",
+        "lv6_q4",
+        "lv6_q5",
+        "lv6_q6",
+        "lv6_q7",
+        "lv6_q8"
+      ],
+      "introScene": {
+        "tag": "📖 レベル6 はじまりのおはなし",
+        "slides": [
+          {
+            "type": "dialogue",
+            "speaker": "astro",
+            "speakerName": "うちゅうの ソラ",
+            "title": "まんなか (0, 0) から ほしの ざひょうを よもう！",
+            "text": "ぼくは はじめ まんなかの (0, 0) に いるよ！\nどこに いても (0, 0) を もとにした ざひょう (X, Y) で いっきに とべるんだ！"
+          },
+          {
+            "type": "guide",
+            "title": "ざひょう (X, Y) の よみかた",
+            "diagramType": "coord_absolute",
+            "featuredBlocks": [
+              "warpAbs",
+              "jump",
+              "sound"
+            ],
+            "points": [
+              "まんなかが (0, 0)！ みぎ・うえが プラス（+）、ひだり・したが マイナス（-）だよ！",
+              "もんだい2 では マイナス（-）の ざひょうを えらんで とんでみよう！",
+              "カギが いくつ あっても、それぞれの ほしの (X, Y) を よみとれば OK！"
+            ]
+          }
+        ]
+      },
+      "reviewScene": {
+        "tag": "🏆 ぜん6レベル クリア おめでとう！！",
+        "showSummarySlide": true,
+        "slides": [
+          {
+            "type": "dialogue",
+            "speaker": "astro",
+            "speakerName": "うちゅうの ソラ",
+            "title": "うちゅうの 8もん すべて せいふく！",
+            "text": "プラスも マイナスも 0も ばっちり よみとれたね！ きみは もう ざひょうマスターだ！"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "piyo",
+            "speakerName": "ひよこの ピヨ",
+            "title": "ぜんぶで 48もん クリア おめでとう！！",
+            "text": "レベル1 から レベル6 まで、ステップ1〜6 を ぜんぶ マスターしたよ！\nまだ とっていない スタンプや ひみつ も ぜひ コンプリートしてみてね！"
+          }
+        ]
+      }
+    }
+  ]
+}

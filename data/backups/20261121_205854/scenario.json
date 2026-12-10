@@ -1,0 +1,393 @@
+{
+  "version": 2,
+  "progressionMode": "step-up",
+  "levels": [
+    {
+      "id": "level1",
+      "levelNum": 1,
+      "title": "ひよこの ぼうけん",
+      "subtitle": "⬆️⬇️⬅️➡️ で まっすぐ すすもう！",
+      "heroChar": "piyo",
+      "accentColor": "#ffbe0b",
+      "stageIds": [
+        "stage1-1",
+        "stage1",
+        "stage4"
+      ],
+      "introScene": {
+        "tag": "📖 レベル1 はじまり",
+        "slides": [
+          {
+            "type": "dialogue",
+            "speaker": "piyo",
+            "speakerName": "ピヨ",
+            "title": "おはよう！ ピヨだよ！",
+            "text": "3つの もんだいに チャレンジ！\n🍎や 🌼に よりみちしても いいよ。"
+          },
+          {
+            "type": "guide",
+            "title": "あそびかた",
+            "diagramType": "cardinal_intro",
+            "featuredBlocks": [
+              "up",
+              "right",
+              "jump"
+            ],
+            "points": [
+              "ブロックを おして ならべよう",
+              "「×1」で かずを ふやせるよ",
+              "⛔いわ と 💧みず は とおれないよ"
+            ]
+          },
+          {
+            "type": "guide",
+            "title": "て元パネル パズル",
+            "diagramType": "hand_puzzle",
+            "featuredBlocks": [
+              "up",
+              "right",
+              "jump"
+            ],
+            "points": [
+              "3もんめは まい数が きまってるよ",
+              "「×1」こてい！ じゅんばんが カギ",
+              "1つずつ クリアして すすもう"
+            ]
+          }
+        ]
+      },
+      "reviewScene": {
+        "tag": "🎊 レベル1 ふりかえり",
+        "showSummarySlide": true,
+        "slides": [
+          {
+            "type": "dialogue",
+            "speaker": "piyo",
+            "speakerName": "ピヨ",
+            "title": "レベル1 クリア！",
+            "text": "じょうずに ゴールできたね！\nひみつも ぜひ さがしてみてね。"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "robo",
+            "speakerName": "ロボ",
+            "title": "つぎは 90° かいてんだ！",
+            "text": "ピピッ！ レベル2 は ぼくが しゅやく。\nまえ・うしろ と 90° で すすむぞ！"
+          }
+        ]
+      }
+    },
+    {
+      "id": "level2",
+      "levelNum": 2,
+      "title": "ロボと ちょっかくの たび",
+      "subtitle": "まえ・うしろ と 90° かいてん！",
+      "heroChar": "robo",
+      "accentColor": "#4bcffa",
+      "stageIds": [
+        "stage2_1",
+        "stage2"
+      ],
+      "introScene": {
+        "tag": "📖 レベル2 はじまり",
+        "slides": [
+          {
+            "type": "dialogue",
+            "speaker": "robo",
+            "speakerName": "ロボ",
+            "title": "90°に まがって すすめ！",
+            "text": "むいている ほうへ 「まえ・うしろ」！\nむきは 90°ずつ まわるよ。"
+          },
+          {
+            "type": "guide",
+            "title": "ロボの うごき（90°）",
+            "diagramType": "robo_turn90",
+            "featuredBlocks": [
+              "forward",
+              "backward",
+              "turnLeft",
+              "turnRight"
+            ],
+            "points": [
+              "👣まえ と 🔙うしろ に うごくよ",
+              "↩️↪️ で 90°・180° を えらぼう",
+              "🪵きりかぶ で 🎵おと を ならそう"
+            ]
+          }
+        ]
+      },
+      "reviewScene": {
+        "tag": "🎊 レベル2 ふりかえり",
+        "showSummarySlide": true,
+        "slides": [
+          {
+            "type": "dialogue",
+            "speaker": "robo",
+            "speakerName": "ロボ",
+            "title": "レベル2 大せいこう！",
+            "text": "まえ・うしろ と 90° かいてん！\nみごとに ゴールできたね。"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "kani",
+            "speakerName": "チョキ",
+            "title": "つぎは よこあるき ＆ 45°！",
+            "text": "こんにちは！ カニの チョキだよ。\nよこあるき と 45° で すすもう！"
+          }
+        ]
+      }
+    },
+    {
+      "id": "level3",
+      "levelNum": 3,
+      "title": "カニの よこあるき",
+      "subtitle": "よこあるき！ 45°ずつ まわろう！",
+      "heroChar": "kani",
+      "accentColor": "#ff6348",
+      "stageIds": [
+        "stage3",
+        "stage6"
+      ],
+      "introScene": {
+        "tag": "📖 レベル3 はじまり",
+        "slides": [
+          {
+            "type": "dialogue",
+            "speaker": "kani",
+            "speakerName": "チョキ",
+            "title": "よこあるき ＆ 45°！",
+            "text": "ぼくは 「ひだり・みぎ」の よこあるき！\n45° まわると ななめにも いけるよ。"
+          },
+          {
+            "type": "guide",
+            "title": "チョキの うごき（45°）",
+            "diagramType": "crab_sidewalk",
+            "featuredBlocks": [
+              "turnLeft",
+              "turnRight",
+              "left",
+              "right"
+            ],
+            "points": [
+              "⬅️➡️ の よこにだけ すすめます",
+              "↩️↪️ で 45°ずつ ななめへ！",
+              "🎨や 🎁にも よりみちしよう"
+            ]
+          },
+          {
+            "type": "guide",
+            "title": "たてなが 4×8 ばんめん",
+            "diagramType": "tall_multiplier",
+            "featuredBlocks": [
+              "right",
+              "turnRight",
+              "paint"
+            ],
+            "points": [
+              "2もんめは たてに ながい みち！",
+              "「×6」や 45°で 一気に すすめ",
+              "🔍ボタンで マスの おおきさも かわる"
+            ]
+          }
+        ]
+      },
+      "reviewScene": {
+        "tag": "🎊 レベル3 ふりかえり",
+        "showSummarySlide": true,
+        "slides": [
+          {
+            "type": "dialogue",
+            "speaker": "kani",
+            "speakerName": "チョキ",
+            "title": "レベル3 クリア！",
+            "text": "45°かいてん と よこあるき！\nながい かわも バッチリだったね。"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "ninja",
+            "speakerName": "コン",
+            "title": "つぎは 4コ チャレンジだ！",
+            "text": "ぼくは ニンジャの コン。\nレベル4 は 4コ いないで ゴールだ！"
+          }
+        ]
+      }
+    },
+    {
+      "id": "level4",
+      "levelNum": 4,
+      "title": "ニンジャの たつじん",
+      "subtitle": "4コ いないで ゴールしよう！",
+      "heroChar": "ninja",
+      "accentColor": "#8854d0",
+      "stageIds": [
+        "stage5",
+        "stage8"
+      ],
+      "introScene": {
+        "tag": "📖 レベル4 はじまり",
+        "slides": [
+          {
+            "type": "dialogue",
+            "speaker": "ninja",
+            "speakerName": "コン",
+            "title": "4コ いないで めざせ！",
+            "text": "すべての うごきが つかえるぞ！\nただし ブロックは 4コ までだ。"
+          },
+          {
+            "type": "guide",
+            "title": "コンの ルール",
+            "diagramType": "ninja_energy",
+            "featuredBlocks": [
+              "turnRight",
+              "forward",
+              "jump"
+            ],
+            "points": [
+              "ブロックは ごうけい 4コ まで！",
+              "↪️ 45°（↗️）で ななめはし へ",
+              "「×4」で すっきり ゴールしよう"
+            ]
+          }
+        ]
+      },
+      "reviewScene": {
+        "tag": "🎊 レベル4 ふりかえり",
+        "showSummarySlide": true,
+        "slides": [
+          {
+            "type": "dialogue",
+            "speaker": "ninja",
+            "speakerName": "コン",
+            "title": "みごとな うでまえだ！",
+            "text": "45°も 4コ チャレンジも クリア！\nきみも アルゴ・マスターだ。"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "warp",
+            "speakerName": "ルナ",
+            "title": "つぎは まほうの ワープ！",
+            "text": "こんにちは、まほうつかいの ルナ！\nレベル5 は かわも こえて ワープするよ。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "level5",
+      "levelNum": 5,
+      "title": "ルナの ざひょうワープ",
+      "subtitle": "いまから いくつ？ ワープしよう！",
+      "heroChar": "warp",
+      "accentColor": "#e84393",
+      "stageIds": [
+        "stage9",
+        "stage10"
+      ],
+      "introScene": {
+        "tag": "📖 レベル5 はじまり",
+        "slides": [
+          {
+            "type": "dialogue",
+            "speaker": "warp",
+            "speakerName": "ルナ",
+            "title": "いまから いくつ うごく？",
+            "text": "よこと たての かずを きめて ワープ！\nとちゅうの いわ・かわも とびこえるよ。"
+          },
+          {
+            "type": "guide",
+            "title": "ワープの つかいかた",
+            "diagramType": "warp_relative",
+            "featuredBlocks": [
+              "warpRel",
+              "jump",
+              "paint"
+            ],
+            "points": [
+              "⬅️/➡️ と かず・⬆️/⬇️ と かず を きめる",
+              "ちゃくちの いわ・みず に きをつけて",
+              "2もんめは さきに 🔑カギを とろう"
+            ]
+          }
+        ]
+      },
+      "reviewScene": {
+        "tag": "🎊 レベル5 ふりかえり",
+        "showSummarySlide": true,
+        "slides": [
+          {
+            "type": "dialogue",
+            "speaker": "warp",
+            "speakerName": "ルナ",
+            "title": "ワープ 大せいこう！",
+            "text": "たて・よこの かぞえかた バッチリだね！"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "astro",
+            "speakerName": "ソラ",
+            "title": "さいごは ざひょう (X, Y) だ！",
+            "text": "うちゅうの ソラだよ！\nまんなか (0, 0) から ざひょうで とぶぞ！"
+          }
+        ]
+      }
+    },
+    {
+      "id": "level6",
+      "levelNum": 6,
+      "title": "ソラの ほしぞらざひょう",
+      "subtitle": "まんなか (0, 0) から (X, Y) へ！",
+      "heroChar": "astro",
+      "accentColor": "#0984e3",
+      "stageIds": [
+        "stage11",
+        "stage12"
+      ],
+      "introScene": {
+        "tag": "📖 レベル6 はじまり",
+        "slides": [
+          {
+            "type": "dialogue",
+            "speaker": "astro",
+            "speakerName": "ソラ",
+            "title": "(0, 0) から よみとろう！",
+            "text": "まんなか (0, 0) が きじゅん！\nマップの 「X と Y」を よんで とぼう。"
+          },
+          {
+            "type": "guide",
+            "title": "ざひょう (X, Y) の よみかた",
+            "diagramType": "coord_absolute",
+            "featuredBlocks": [
+              "warpAbs",
+              "jump",
+              "sound"
+            ],
+            "points": [
+              "X は みぎが ＋、ひだりが －",
+              "Y は うえが ＋、したが －",
+              "🔑を ぜんぶ とってから 🚩へ とぼう"
+            ]
+          }
+        ]
+      },
+      "reviewScene": {
+        "tag": "🎊 レベル6 ふりかえり",
+        "showSummarySlide": true,
+        "slides": [
+          {
+            "type": "dialogue",
+            "speaker": "astro",
+            "speakerName": "ソラ",
+            "title": "うちゅうの 大ぼうけん クリア！",
+            "text": "X と Y の ざひょう、バッチリ せいふくだ！"
+          },
+          {
+            "type": "dialogue",
+            "speaker": "piyo",
+            "speakerName": "ピヨ",
+            "title": "ぜんぶ クリア おめでとう！！",
+            "text": "いろんな うごきを マスターしたね！\nスタンプや ひみつも あつめてみてね。"
+          }
+        ]
+      }
+    }
+  ]
+}
