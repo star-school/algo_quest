@@ -2316,6 +2316,26 @@ body {
   animation: hintGlow 0.6s ease-in-out infinite alternate;
 }
 
+.btn-unlock-toggle {
+  background: #fff3cd;
+  color: #7c4a00;
+  box-shadow: 0 4px 0 #e0a800;
+}
+
+.btn-unlock-toggle:hover {
+  background: #ffe8a1;
+}
+
+.btn-unlock-toggle.is-active {
+  background: #2ed573;
+  color: #ffffff;
+  box-shadow: 0 4px 0 #1e9e52;
+}
+
+.btn-unlock-toggle.is-active:hover {
+  background: #26c466;
+}
+
 /* ==================== 見開き絵本ブックリーダー（画面1） ==================== */
 .storybook-stage {
   flex: 1;
@@ -2973,6 +2993,28 @@ body {
   flex-wrap: wrap;
 }
 
+button.level-problem-row.is-playable {
+  width: 100%;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.1s, border-color 0.15s, background-color 0.15s;
+}
+
+button.level-problem-row.is-playable:hover {
+  border-color: var(--level-accent, #ffd32a);
+  background: #fffdf4;
+  transform: translateY(-1px);
+}
+
+button.level-problem-row.is-playable:active {
+  transform: translateY(1px);
+}
+
+.level-problem-row.is-locked {
+  opacity: 0.72;
+}
+
 .level-problem-name {
   font-size: 0.86rem;
   font-weight: 800;
@@ -3025,7 +3067,8 @@ body {
 
 .btn-level-primary,
 .btn-level-secondary,
-.btn-level-locked {
+.btn-level-locked,
+.btn-level-unlock-now {
   flex: 1;
   min-height: 46px;
   padding: 8px 14px;
@@ -3056,8 +3099,15 @@ body {
   cursor: pointer;
 }
 
+.btn-level-unlock-now {
+  background: #ffa801;
+  color: #ffffff;
+  box-shadow: 0 4px 0 #cc8400;
+}
+
 .btn-level-primary:active,
-.btn-level-secondary:active {
+.btn-level-secondary:active,
+.btn-level-unlock-now:active {
   transform: translateY(2px);
 }
 

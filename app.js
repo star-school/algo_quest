@@ -374,6 +374,7 @@
     stagesMap: { [FALLBACK_STAGE.id]: FALLBACK_STAGE },
     levels: [FALLBACK_LEVEL],
     unlockedLevelIndex: 0,
+    unlockAllMode: false,
     justUnlockedLevelIndex: null,
     pendingUnlockTransition: null,
     unlockAnimToken: 0,
@@ -431,6 +432,7 @@
     bookNextBadge: document.getElementById("book-next-badge"),
     storybookBookmarks: document.getElementById("storybook-bookmarks"),
     btnAtelierSelect: document.getElementById("btn-atelier-select"),
+    btnToggleUnlockAll: document.getElementById("btn-toggle-unlock-all"),
     btnResetProgress: document.getElementById("btn-reset-progress"),
 
     // 画面2：幕間
@@ -552,6 +554,57 @@
     return level.stageIds.every((id) => isStageCleared(id));
   }
 
+  function isLevelUnlocked(levelIndex) {
+    return Boolean(state.unlockAllMode) || levelIndex <= state.unlockedLevelIndex;
+  }
+
+  function isProblemReachable(level, problemIndex, levelIndex = null) {
+    if (levelIndex !== null && !isLevelUnlocked(levelIndex)) return false;
+    if (state.unlockAllMode) return true;
+    const stageIds = Array.isArray(level && level.stageIds) ? level.stageIds : [];
+    return (
+      problemIndex === 0 ||
+      isStageCleared(stageIds[problemIndex - 1]) ||
+      isStageCleared(stageIds[problemIndex])
+    );
+  }
+
+  function updateUnlockToggleButton() {
+    if (!dom.btnToggleUnlockAll) return;
+    const isAll = Boolean(state.unlockAllMode);
+    dom.btnToggleUnlockAll.textContent = isAll ? "🔓 ぜんぶ かいほう中" : "🔓 ぜんぶ ひらく";
+    dom.btnToggleUnlockAll.classList.toggle("is-active", isAll);
+    dom.btnToggleUnlockAll.setAttribute("aria-pressed", isAll ? "true" : "false");
+  }
+
+  function setUnlockAllMode(enabled, options = {}) {
+    const { silent = false, save = true, render = true } = options;
+    state.unlockAllMode = Boolean(enabled);
+    if (state.unlockAllMode) {
+      cancelUnlockTransition();
+    }
+    updateUnlockToggleButton();
+    if (save) {
+      saveProgress();
+    }
+    if (render) {
+      if (state.currentView === "select") {
+        renderStageSelect();
+      } else if (state.currentView === "game") {
+        renderProblemStepper();
+      }
+    }
+    if (!silent) {
+      if (state.unlockAllMode) {
+        sound.playKeyGet();
+        showGlobalToast("🔓 ぜんぶの キャラと もんだいを ひらいたよ！");
+      } else {
+        sound.playClick();
+        showGlobalToast("🔒 じゅんばん モードに もどしたよ！");
+      }
+    }
+  }
+
   function countStageStamps(stageId) {
     const s = state.stampsByStage[stageId];
     if (!s) return 0;
@@ -633,6 +686,7 @@
       });
       const payload = {
         unlockedLevelIndex: state.unlockedLevelIndex,
+        unlockAllMode: Boolean(state.unlockAllMode),
         stampsByStage: state.stampsByStage,
         discoveriesByStage: serializedDiscoveries,
         attemptsByStage: state.attemptsByStage,
@@ -689,6 +743,7 @@
         }
       });
       state.unlockedLevelIndex = unlocked;
+      state.unlockAllMode = Boolean(data.unlockAllMode);
       state.bookPageIndex = Math.min(unlocked, maxLevelIdx);
     } catch {
       // 破損時は初期状態のまま
@@ -705,6 +760,8 @@
       // ignore
     }
     state.unlockedLevelIndex = 0;
+    state.unlockAllMode = false;
+    updateUnlockToggleButton();
     state.justUnlockedLevelIndex = null;
     state.pendingUnlockTransition = null;
     state.bookPageIndex = 0;
@@ -1036,6 +1093,7 @@
 
   function renderStageSelect(turnDir = null, options = {}) {
     const { pretendLockedIndex = null, unlockReveal = false } = options;
+    updateUnlockToggleButton();
 
     let clearedLevelsCount = 0;
     let totalEarnedStamps = 0;
@@ -1066,7 +1124,7 @@
     const idx = Math.max(0, Math.min(totalPages - 1, state.bookPageIndex));
     state.bookPageIndex = idx;
     const level = state.levels[idx] || FALLBACK_LEVEL;
-    const isLocked = idx > state.unlockedLevelIndex;
+    const isLocked = !isLevelUnlocked(idx);
     const stageIds = Array.isArray(level.stageIds) ? level.stageIds : [];
     const clearedCount = stageIds.filter((sid) => isStageCleared(sid)).length;
     const levelCleared = isLevelCleared(level);
@@ -1107,17 +1165,23 @@
             }</span>`
         ).join("");
         const sec = getStageDiscoveryProgress(sid);
+        const rowReachable = !isLocked && isProblemReachable(level, pIdx, idx);
+        const rowIcon = stamps.goal ? "✅" : rowReachable ? "🔸" : "🔒";
+        const rowTagOpen = rowReachable
+          ? `<button type="button" class="level-problem-row is-playable" data-problem-index="${pIdx}" title="もんだい ${pIdx + 1} を あそぶ">`
+          : `<div class="level-problem-row is-locked">`;
+        const rowTagClose = rowReachable ? "</button>" : "</div>";
         return `
-          <div class="level-problem-row">
+          ${rowTagOpen}
             <span class="level-problem-name">
-              <span>${stamps.goal ? "✅" : isLocked ? "🔒" : "🔸"}</span>
+              <span>${rowIcon}</span>
               <span>${pIdx + 1}. ${pTitle}</span>
             </span>
             <span class="level-problem-metrics">
               <span class="mini-stamps">${miniStampsHtml}</span>
               <span class="mini-discovery">🔍 ${sec.found}/${sec.total}</span>
             </span>
-          </div>
+          ${rowTagClose}
         `;
       })
       .join("");
@@ -1189,17 +1253,38 @@
         </div>
       `;
 
+      dom.storybookSpread.querySelectorAll(".level-problem-row.is-playable").forEach((rowBtn) => {
+        rowBtn.addEventListener("click", () => {
+          const pIdx = Number(rowBtn.dataset.problemIndex);
+          if (!Number.isFinite(pIdx)) return;
+          sound.playClick();
+          if (state.justUnlockedLevelIndex === idx) state.justUnlockedLevelIndex = null;
+          startLevelProblems(idx, pIdx);
+        });
+      });
+
       const actionsEl = document.getElementById("book-page-actions");
       if (actionsEl) {
         if (isLocked) {
+          const row = document.createElement("div");
+          row.className = "book-action-row";
           if (idx > 0) {
             const backPageBtn = document.createElement("button");
             backPageBtn.type = "button";
             backPageBtn.className = "btn-level-locked";
             backPageBtn.textContent = "⬅️ まえへ もどる";
             backPageBtn.addEventListener("click", () => goToBookPage(idx - 1, "prev"));
-            actionsEl.appendChild(backPageBtn);
+            row.appendChild(backPageBtn);
           }
+          const unlockNowBtn = document.createElement("button");
+          unlockNowBtn.type = "button";
+          unlockNowBtn.className = "btn-level-unlock-now";
+          unlockNowBtn.textContent = "🔓 ぜんぶ ひらいて あそぶ";
+          unlockNowBtn.addEventListener("click", () => {
+            setUnlockAllMode(true);
+          });
+          row.appendChild(unlockNowBtn);
+          actionsEl.appendChild(row);
         } else {
           const row = document.createElement("div");
           row.className = "book-action-row";
@@ -1215,7 +1300,7 @@
           });
           row.appendChild(introBtn);
 
-          if (clearedCount > 0 || !level.introScene) {
+          if (clearedCount > 0 || !level.introScene || state.unlockAllMode) {
             const playBtn = document.createElement("button");
             playBtn.type = "button";
             playBtn.className = levelCleared ? "btn-level-secondary" : "btn-level-primary";
@@ -1232,7 +1317,7 @@
           }
           actionsEl.appendChild(row);
 
-          if (levelCleared && idx + 1 < totalPages && idx + 1 <= state.unlockedLevelIndex) {
+          if (levelCleared && idx + 1 < totalPages && isLevelUnlocked(idx + 1)) {
             const nextChapterBtn = document.createElement("button");
             nextChapterBtn.type = "button";
             nextChapterBtn.className = "btn-book-next-chapter";
@@ -1264,7 +1349,7 @@
     const canTurnNext = idx < totalPages - 1;
     const highlightNext =
       canTurnNext &&
-      idx + 1 <= state.unlockedLevelIndex &&
+      isLevelUnlocked(idx + 1) &&
       (levelCleared || state.justUnlockedLevelIndex === idx + 1);
     if (dom.btnBookNext) {
       dom.btnBookNext.disabled = !canTurnNext;
@@ -1280,7 +1365,7 @@
     if (dom.storybookBookmarks) {
       dom.storybookBookmarks.innerHTML = "";
       state.levels.forEach((lv, bIdx) => {
-        const bLocked = bIdx > state.unlockedLevelIndex;
+        const bLocked = !isLevelUnlocked(bIdx);
         const isPretendLocked = pretendLockedIndex === bIdx;
         const visualLocked = bLocked || isPretendLocked;
         const bCleared = isLevelCleared(lv);
@@ -3018,7 +3103,7 @@
     stageIds.forEach((sid, pIdx) => {
       const st = state.stagesMap[sid];
       const cleared = isStageCleared(sid);
-      const reachable = pIdx === 0 || isStageCleared(stageIds[pIdx - 1]) || cleared;
+      const reachable = isProblemReachable(level, pIdx, state.currentLevelIndex);
       const active = pIdx === state.currentProblemIndex;
 
       const btn = document.createElement("button");
@@ -3414,11 +3499,13 @@
       if (isLevelCleared(curLevel) && state.currentLevelIndex + 1 < state.levels.length) {
         if (state.unlockedLevelIndex < state.currentLevelIndex + 1) {
           state.unlockedLevelIndex = state.currentLevelIndex + 1;
-          state.justUnlockedLevelIndex = state.currentLevelIndex + 1;
-          state.pendingUnlockTransition = {
-            fromIndex: state.currentLevelIndex,
-            toIndex: state.currentLevelIndex + 1,
-          };
+          if (!state.unlockAllMode) {
+            state.justUnlockedLevelIndex = state.currentLevelIndex + 1;
+            state.pendingUnlockTransition = {
+              fromIndex: state.currentLevelIndex,
+              toIndex: state.currentLevelIndex + 1,
+            };
+          }
         }
       }
 
@@ -3862,6 +3949,12 @@
   // ==================== イベント紐付け ====================
   function bindEvents() {
     // 画面1：リセットボタン（2段階クリック確認）
+    if (dom.btnToggleUnlockAll) {
+      dom.btnToggleUnlockAll.addEventListener("click", () => {
+        setUnlockAllMode(!state.unlockAllMode);
+      });
+    }
+
     let resetTimer = null;
     if (dom.btnResetProgress) {
       dom.btnResetProgress.addEventListener("click", () => {
@@ -4294,7 +4387,7 @@
     const unlockParam = new URLSearchParams(window.location.search).get("unlock");
     if (unlockParam) {
       if (unlockParam === "all") {
-        state.unlockedLevelIndex = Math.max(state.unlockedLevelIndex, Math.max(0, state.levels.length - 1));
+        state.unlockAllMode = true;
       } else {
         const parsedLevel = parseInt(unlockParam, 10);
         if (Number.isFinite(parsedLevel) && parsedLevel >= 1) {
@@ -4303,6 +4396,7 @@
         }
       }
     }
+    updateUnlockToggleButton();
 
     showView("select");
   }
